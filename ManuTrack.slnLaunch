@@ -4,52 +4,52 @@
     "Projects": [
       {
         "Path": "AuthService\\AuthService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "ApiGateway\\ApiGateway.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "AnalyticsService\\AnalyticsService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "ComplianceService\\ComplianceService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "InventoryService\\InventoryService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "NotificationService\\NotificationService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "ProductService\\ProductService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "QualityService\\QualityService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "WorkOrderService\\WorkOrderService.csproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "http"
       },
       {
         "Path": "ManuTrack.UI\\ManuTrack.UI.esproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "localhost (Edge)"
       }
     ]

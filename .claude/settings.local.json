@@ -13,7 +13,10 @@
       "Bash(Select-Object -ExpandProperty FullName)",
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\2483413\\\\OneDrive - Cognizant\\\\Desktop\\\\Project\\\\ManuTrack--latest\\\\ManuTrackF1\\\\WorkOrderService\" -Filter \"*.cs\" -Recurse)",
       "Bash(xargs grep -l \"Timestamp\")",
-      "Bash(xargs grep -l \"UpdateInspectionResultRequest\")"
+      "Bash(xargs grep -l \"UpdateInspectionResultRequest\")",
+      "Bash(Get-ChildItem -Recurse \"C:\\\\Users\\\\2483413\\\\OneDrive - Cognizant\\\\Desktop\\\\Project\\\\ManuTrack--latest\\\\ManuTrackF1\\\\AuthService\")",
+      "Bash(Select-Object FullName)",
+      "Bash(find \"/mnt/c/Users/2483413/OneDrive - Cognizant/Desktop/Project/ManuTrack--latest/ManuTrackF1/AuthService\" -type f 2>/dev/null)"
     ]
   }
 }

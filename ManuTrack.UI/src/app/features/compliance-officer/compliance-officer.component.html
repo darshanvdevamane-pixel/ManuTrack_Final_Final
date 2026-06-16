@@ -307,7 +307,10 @@
       <div *ngIf="activeSection==='audit'">
         <div class="page-header">
           <div class="page-intro"><div class="page-title">Audit Logs</div><div class="page-sub">Immutable record of all system actions — {{ auditTotal }} total events</div></div>
-          <button class="t-btn" (click)="loadAuditLogs()">↻ Refresh</button>
+          <div style="display:flex;gap:8px">
+            <button class="t-btn" (click)="exportAuditCsv()">⬇ Export CSV</button>
+            <button class="t-btn" (click)="loadAuditLogs()">↻ Refresh</button>
+          </div>
         </div>
 
         <!-- Filters -->
@@ -350,6 +353,15 @@
               <tr *ngIf="auditLogs.length===0"><td colspan="6" class="empty-td">No audit events found.</td></tr>
             </tbody>
           </table>
+          <!-- Pagination -->
+          <div *ngIf="auditTotalPages > 1" style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-top:1px solid var(--border)">
+            <span style="font-size:12px;color:var(--muted)">Showing {{ (auditPage-1)*auditPageSize+1 }}–{{ auditRangeTo() }} of {{ auditTotal }}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <button class="t-btn" [disabled]="auditPage===1" (click)="auditPrevPage()">← Prev</button>
+              <span style="font-size:13px;color:var(--muted);min-width:90px;text-align:center">Page {{ auditPage }} of {{ auditTotalPages }}</span>
+              <button class="t-btn" [disabled]="auditPage===auditTotalPages" (click)="auditNextPage()">Next →</button>
+            </div>
+          </div>
         </div>
       </div>
 

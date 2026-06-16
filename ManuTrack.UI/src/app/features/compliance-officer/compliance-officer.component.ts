@@ -72,6 +72,11 @@ export class ComplianceOfficerComponent implements OnInit, AfterViewInit, OnDest
 
   auditServiceFilter = '';
   auditActionFilter = '';
+  auditPageSize = 20;
+  get auditTotalPages(): number { return Math.max(1, Math.ceil(this.auditTotal / this.auditPageSize)); }
+  auditNextPage(): void { if (this.auditPage < this.auditTotalPages) { this.auditPage++; this.loadAuditLogs(); } }
+  auditPrevPage(): void { if (this.auditPage > 1) { this.auditPage--; this.loadAuditLogs(); } }
+  auditRangeTo(): number { return Math.min(this.auditPage * this.auditPageSize, this.auditTotal); }
 
   showReportModal = false;
   showApproveModal = false;
@@ -516,7 +521,7 @@ export class ComplianceOfficerComponent implements OnInit, AfterViewInit, OnDest
   // â”€â”€ AUDIT LOGS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   loadAuditLogs(): void {
     this.auditLoading = true;
-    this.complianceSvc.getAuditLogs(this.auditPage, 30, this.auditServiceFilter || undefined, this.auditActionFilter || undefined)
+    this.complianceSvc.getAuditLogs(this.auditPage, this.auditPageSize, this.auditServiceFilter || undefined, this.auditActionFilter || undefined)
       .pipe(timeout(10000), finalize(() => { this.auditLoading = false; this.cdr.detectChanges(); }))
       .subscribe({
         next: res => { this.auditLogs = res?.data?.data ?? []; this.auditTotal = res?.data?.pagination?.totalRecords ?? 0; this.cdr.detectChanges(); },
@@ -525,6 +530,30 @@ export class ComplianceOfficerComponent implements OnInit, AfterViewInit, OnDest
   }
 
   onAuditFilter(): void { this.auditPage = 1; this.loadAuditLogs(); }
+
+  exportAuditCsv(): void {
+    const fetchAll = Math.max(this.auditTotal, 1);
+    this.complianceSvc.getAuditLogs(1, fetchAll, this.auditServiceFilter || undefined, this.auditActionFilter || undefined)
+      .pipe(timeout(30000))
+      .subscribe({
+        next: res => {
+          const rows = res?.data?.data ?? [];
+          const header = 'Timestamp,User,Action,EntityType,EntityID,Service,Details';
+          const lines = rows.map((a: any) =>
+            [a.timestamp, a.userName, a.action, a.entityType, a.entityID, a.serviceName, a.details ?? '']
+              .map((v: any) => `"${String(v).replace(/"/g, '""')}"`)
+              .join(',')
+          );
+          const csv = [header, ...lines].join('\n');
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'audit-logs.csv'; a.click();
+          URL.revokeObjectURL(url);
+        },
+        error: () => this.showToast('Export failed.', 'error')
+      });
+  }
 
   auditBadgeClass(action: string): string {
     const a = action.toLowerCase();

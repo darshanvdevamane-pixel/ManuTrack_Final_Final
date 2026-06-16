@@ -795,7 +795,7 @@
         <div class="nav-group-label">System</div>
         <a class="nav-item" [class.active]="activeSection==='notifications'" (click)="showSection('notifications')">
           <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          Notifications
+          Notifications <span class="nav-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
         </a>
         <a class="nav-item" [class.active]="activeSection==='audit'" (click)="showSection('audit')">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/></svg>
@@ -1880,10 +1880,10 @@
               <div style="display:flex;flex-direction:column;gap:6px">
                 <label style="font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.5px">PRIORITY</label>
                 <select class="form-input" formControlName="priority">
-                  <option value="Normal">Normal</option>
                   <option value="Low">Low</option>
                   <option value="Medium">Medium</option>
                   <option value="High">High</option>
+                  <option value="Critical">Critical</option>
                 </select>
               </div>
             </div>

@@ -269,7 +269,7 @@ export class AdminComponent implements OnInit {
     this.broadcastForm = this.fb.group({
       title: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
       message: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(500)]],
-      priority: ['Normal', Validators.required]
+      priority: ['Medium', Validators.required]
     });
   }
 
@@ -996,12 +996,13 @@ export class AdminComponent implements OnInit {
     if (this.broadcastForm.invalid) { this.broadcastForm.markAllAsTouched(); return; }
     this.broadcastLoading = true;
     const v = this.broadcastForm.value;
-    this.notificationSvc.broadcast({ title: v.title, message: v.message, priority: v.priority })
+    const allUserIds = this.users.filter(u => u.isActive).map(u => u.userID);
+    this.notificationSvc.broadcast({ userIDs: allUserIds, title: v.title, message: v.message, category: 'General', priority: v.priority })
       .subscribe({
         next: () => {
           this.broadcastLoading = false;
           this.showBroadcastModal = false;
-          this.broadcastForm.reset({ priority: 'Normal' });
+          this.broadcastForm.reset({ priority: 'Medium' });
           this.showToast('Broadcast sent to all users.');
           this.loadNotifications();
         },
